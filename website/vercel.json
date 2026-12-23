@@ -4,7 +4,7 @@
   "redirects": [
     {
       "source": "/download",
-      "destination": "https://github.com/PaVaN1063/Nova-Notch/raw/main/Nova%20Notch%20v1.1/NovaNotch-Setup-1.1.0.exe",
+      "destination": "https://raw.githubusercontent.com/PaVaN1063/Nova-Notch/main/Nova%20Notch%20v1.1/NovaNotch-Setup-1.1.0.exe",
       "permanent": false
     }
   ],
