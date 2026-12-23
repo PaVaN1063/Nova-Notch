@@ -82,7 +82,7 @@ Scrolling inside the open notch no longer switches pages: use the tabs.
 
 ## 🔒 Source code
 
-The source code for Nova Notch is private. This repository hosts the installer and documentation only.
+The source code for Nova Notch is private. This repository hosts the installer, the documentation and the website (in [`website`](website)).
 
 ---
 

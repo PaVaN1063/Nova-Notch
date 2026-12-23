@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Nova Notch for Windows</title>
+<meta name="description" content="Nova Notch puts a small notch at the top of your Windows screen that looks after water, breaks, focus, eyes and music. Free for Windows 10 and 11.">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://nova-notch.vercel.app/">
+<meta name="theme-color" content="#93DBFF">
+<meta property="og:type" content="website"><meta property="og:url" content="https://nova-notch.vercel.app/">
+<meta property="og:title" content="Nova Notch for Windows">
+<meta property="og:description" content="A little notch at the top of your screen that looks after your day. Free for Windows 10 and 11.">
+<meta property="og:image" content="https://nova-notch.vercel.app/assets/social.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Gabarito;font-weight:300 900;font-display:swap;src:url(/assets/gabarito.woff2) format('woff2')}
+@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(/assets/figtree.woff2) format('woff2')}
+
+:root{color-scheme:light;--ink:#1B1147;--sky:#93DBFF;--water:#4FB8FF;--sit:#FFB547;--eye:#5FE3A1;--focus:#B3A7FF;--dusk:#FF9270;--plum:#5A1D63;--indigo:#2A1768;--night:#120A35;--a:#8B7BFF;--b:#3AD6FF;--ui:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--sky);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;margin:0;line-height:1.04;text-wrap:balance}h2{font-size:clamp(34px,5vw,56px);font-weight:700;letter-spacing:-.015em}h3{font-size:23px;font-weight:700;line-height:1.15}p{margin:0;max-width:62ch}a{color:inherit}
+section{position:relative}.w{width:min(1180px,100% - 40px);margin-inline:auto}.dark{color:#fff}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 26px;border-radius:27px;background:var(--ink);color:#fff;font-weight:700;font-size:18px;text-decoration:none}.dark .btn{background:#fff;color:var(--ink)}.btn.s{min-height:44px;font-size:16px;padding:0 20px}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:14px}.facts b{display:block;font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="orbit"><stop stop-color="#8B7BFF"/><stop offset="1" stop-color="#3AD6FF"/></linearGradient>
+<linearGradient id="helm" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#DCD3FA"/></linearGradient>
+<linearGradient id="visor" x2=".3" y2="1"><stop stop-color="#3A1F96"/><stop offset="1" stop-color="#170B46"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#7FE7FF" stop-opacity=".9"/><stop offset="1" stop-color="#7FE7FF" stop-opacity="0"/></radialGradient>
+<symbol id="nova" viewBox="30 100 452 340" overflow="visible">
+<ellipse cx="256" cy="276" rx="206" ry="62" fill="none" stroke="url(#orbit)" stroke-width="10" transform="rotate(-18 256 276)" opacity=".6"/>
+<g stroke="#1E0F5C" stroke-width="12"><rect x="84" y="226" width="44" height="96" rx="20" fill="#D9CFFB"/><rect x="384" y="226" width="44" height="96" rx="20" fill="#D9CFFB"/><circle cx="256" cy="272" r="152" fill="url(#helm)"/></g>
+<path d="M362 170A152 152 0 0 1 300 418 170 170 0 0 0 362 170Z" fill="#C7B9F5" opacity=".6"/><path d="M150 190A128 128 0 0 1 200 150" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+<rect x="146" y="196" width="220" height="150" rx="75" fill="url(#visor)" stroke="#1E0F5C" stroke-width="10"/>
+<path d="M200 199h112a8 8 0 0 0-6 8v3a14 14 0 0 1-14 14h-72a14 14 0 0 1-14-14v-3a8 8 0 0 0-6-8Z" fill="#05030F"/><circle cx="232" cy="211" r="5" fill="none" stroke="#30D158" stroke-width="2.6"/><rect x="248" y="208" width="26" height="5" rx="2.5" fill="#fff"/><circle cx="288" cy="211" r="3.6" fill="#3AD6FF"/>
+<path d="M166 284Q170 246 196 228" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".22"/>
+<ellipse cx="196" cy="312" rx="11" ry="6" fill="#FF7AB6" opacity=".7"/><ellipse cx="316" cy="312" rx="11" ry="6" fill="#FF7AB6" opacity=".7"/></symbol>
+<symbol id="ring" viewBox="30 100 452 340" overflow="visible"><path d="M52 344A206 62-18 0 0 460 208" fill="none" stroke="url(#orbit)" stroke-width="10" stroke-linecap="round"/><circle cx="452" cy="232" r="13" fill="#3AD6FF" stroke="#1E0F5C" stroke-width="6"/></symbol>
+</defs></svg>
+
+<style>
+/* the working notch, fixed to the top of the page */
+#notch{position:fixed;z-index:20;top:0;left:50%;width:190px;height:32px;transform:translate(calc(-50% + var(--x,0px)),var(--y,0px));color:#F5F5F7;font:13px/1.4 var(--ui);transition:width .5s cubic-bezier(.3,1.25,.5,1),height .5s cubic-bezier(.3,1.25,.5,1),transform .45s cubic-bezier(.3,1.3,.5,1);touch-action:none}
+#notch.drag{transition:width .25s,height .25s}
+#nb{position:absolute;inset:0;overflow:hidden;background:var(--nb,#000);border-radius:0 0 var(--r,13px) var(--r,13px);opacity:1;box-shadow:0 0 0 var(--ol,0px) var(--a);clip-path:inset(0 -30px -60px -30px round 0)}
+#notch.open #nb{border-radius:0 0 var(--R,28px) var(--R,28px);box-shadow:0 22px 50px #0c063066,0 0 0 var(--ol,0px) var(--a)}#notch.bub #nb{border-radius:50%;clip-path:none}
+#notch::before,#notch::after,.hang::before,.hang::after{content:"";position:absolute;top:0;width:var(--sh,10px);height:var(--sh,10px);background:radial-gradient(circle at 0 100%,#0000 calc(var(--sh,10px) - .5px),var(--ns,#000) var(--sh,10px))}
+#notch::before,.hang::before{right:calc(100% - .5px)}#notch::after,.hang::after{left:calc(100% - .5px);transform:scaleX(-1)}#notch.bub::before,#notch.bub::after{display:none}
+#ni{position:absolute;top:0;left:50%;transform:translateX(-50%)}
+.closed{display:flex;align-items:center;justify-content:space-between;width:100%;height:100%;padding:0 13px;font:600 13px/1 var(--ui);font-variant-numeric:tabular-nums;cursor:grab;outline-offset:-4px}
+.orb{border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--b),var(--a) 85%);flex:none}
+.eyes{display:flex;gap:9px;margin:auto}.eyes i{width:11px;height:16px;border-radius:6px;background:radial-gradient(circle at 60% 55%,#1b1240 0 3px,#fff 3.6px);box-shadow:0 0 12px var(--b);animation:bl 4s infinite}@keyframes bl{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+/* notch pages, used by the fixed notch and by the panels in each section */
+.pg{padding:14px 20px 16px;display:grid;gap:13px;font:13px/1.45 var(--ui);color:#F5F5F7;font-variant-numeric:tabular-nums;text-align:left}
+.pg header{display:flex;align-items:center;gap:7px;min-height:32px}.pg header b{font-size:18px;margin-right:auto}.pg header small,.dim{color:#A0A0A8;font-size:12.5px}
+.ic{width:32px;height:32px;border-radius:50%;background:#1C1C22;display:grid;place-items:center;position:relative;flex:none}.ic svg{width:15px}.ic.on{background:var(--a);color:#0b0b14}.ic i{position:absolute;top:5px;right:6px;width:8px;height:8px;border-radius:50%;background:#FF453A}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.card{background:#121216;border:1px solid #23232a;border-radius:16px;padding:11px 12px;display:grid;gap:8px;align-content:start}.card strong{font-size:22px;line-height:1.1;white-space:nowrap}.card strong small{font-size:12px;font-weight:400;color:#A0A0A8}
+.bar{height:5px;border-radius:3px;background:#2a2a32;overflow:hidden}.bar i{display:block;height:100%;border-radius:3px;transition:width .5s}
+.pill{min-height:34px;border-radius:17px;padding:0 14px;font-weight:700;font-size:13px;color:#0b0b14;background:var(--c,#2A2A31)}.pill.g{background:#2A2A31;color:#fff}.nv{background:linear-gradient(90deg,var(--a),var(--b))}
+.tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:2px}.tabs button{padding:0 11px;min-height:32px;border-radius:16px;color:#A0A0A8;font-size:12.5px}.tabs .on{background:#2A2A31;color:#fff;font-weight:600}
+.song{display:flex;align-items:center;gap:10px;background:#121216;border:1px solid #23232a;border-radius:14px;padding:7px 9px}.art{border-radius:22%;background:conic-gradient(from 210deg,#FF8A5B,#FF3D7F,#8B3DFF,#FF8A5B);flex:none}
+.two{display:flex;align-items:center;gap:22px}.two>div:first-child{flex:1;display:grid;gap:9px}.big{font-size:32px;font-weight:700;line-height:1}.big small{font-size:14px;font-weight:400;color:#A0A0A8}
+.chart{display:flex;align-items:flex-end;gap:4px;height:92px;position:relative}.chart i{flex:1;border-radius:4px 4px 2px 2px;background:var(--water);min-height:5px;transition:height .5s}.chart i.z{background:#1E3A52}.chart::before{content:"goal pace";position:absolute;inset:auto 0 33%;border-top:1px dashed #5a8db3;color:#8FB6D3;font-size:12px;text-align:right;line-height:1.3}
+.hud{display:flex;align-items:center;gap:12px;padding:10px 18px 11px 14px;font:13px/1.3 var(--ui);color:#F5F5F7;text-align:left;width:100%}.hud b{display:block;font-size:14.5px}.hud>span:nth-child(2){flex:1}.hud>strong{font-size:22px}.hud svg{width:36px;flex:none}
+.al{display:flex;gap:18px;align-items:center;padding:20px 22px;text-align:left}.al b{font-size:18px;display:block}.al p{color:#D2D2D8;font-size:14px;margin:3px 0 12px}.al .orb{width:58px;height:58px;box-shadow:0 0 26px var(--g)}.al .r{display:flex;gap:8px;flex-wrap:wrap}
+.hang[data-p]{align-self:start}.hang>.pg{padding-top:42px}.hang{position:relative;background:var(--nb,#000);border-radius:0 0 30px 30px;--sh:16px;box-shadow:0 24px 50px #1b114733}
+@media(max-width:620px){.cards{grid-template-columns:1fr 1fr}.two{gap:14px}.pg{padding-inline:15px}.pg header small{display:none}.al{padding:18px 16px;gap:13px}.al .orb{width:44px;height:44px}}
+</style>
+<div id="notch" role="region" aria-label="Nova Notch, working demo"><div id="nb"><div id="ni"></div></div></div>
+
+<style>
+#top{min-height:min(100svh,900px);overflow:hidden;display:flex;flex-direction:column;background:var(--sky)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;position:relative;z-index:2}.nav a{text-decoration:none;font-weight:600}.nav div{display:flex;gap:22px}.brand{font:700 21px Gabarito,Figtree,sans-serif;display:flex;gap:9px;align-items:center}.brand svg{width:38px;height:30px}
+.hero{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;gap:22px;padding:76px 0 110px}.hero h1{font-size:clamp(46px,6.6vw,86px);font-weight:800;letter-spacing:-.03em;line-height:.94;max-width:9.5em}.hero p{font-size:20px;line-height:1.45;max-width:31em}.hero .meta{font-size:16px}
+.scene{position:absolute;inset:auto 0 -1px;width:100%;height:46%}.scene.nova{height:auto;width:min(47vw,620px);left:auto;right:max(3vw,calc(50% - 640px));bottom:9%}
+@media(min-width:821px){.hero>*{max-width:min(31em,50%)}.hero h1{max-width:min(7.2em,60%)}}
+@media(max-width:820px){.hero{justify-content:flex-start;padding:100px 0 min(76vw,430px)}.scene{height:30%}.scene.nova{width:min(78vw,440px);right:50%;transform:translateX(50%);bottom:5%}.nav div a:not(:last-child){display:none}}
+@media(max-width:480px){.brand span{display:none}}
+</style>
+<section id="top" data-t="520">
+<nav class="nav w" aria-label="Main"><a class="brand" href="#top"><svg aria-hidden="true"><use href="#nova"/></svg><span>Nova Notch</span></a><div><a href="#day">Features</a><a href="#settings">Settings</a><a href="#install">Install</a><a href="#get">Download</a></div></nav>
+<svg class="scene" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 190Q240 60 520 170T1040 130 1440 90V420H0Z" fill="#B9ACFF"/></svg>
+<svg class="scene nova" id="hero-nova" viewBox="30 100 452 340" role="img" aria-label="Nova, an astronaut helmet with bright eyes, rising over the hills"><use href="#nova" x="30" y="100" width="452" height="340"/><g class="eye"><circle cx="226" cy="276" r="34" fill="url(#glow)"/><circle cx="286" cy="276" r="34" fill="url(#glow)"/><rect x="211" y="250" width="30" height="46" rx="15" fill="#fff"/><rect x="271" y="250" width="30" height="46" rx="15" fill="#fff"/><g id="pup"><ellipse cx="227" cy="276" rx="9" ry="12" fill="#1B1240"/><ellipse cx="287" cy="276" rx="9" ry="12" fill="#1B1240"/><circle cx="230" cy="270" r="3.6" fill="#fff"/><circle cx="290" cy="270" r="3.6" fill="#fff"/></g></g><use href="#ring" x="30" y="100" width="452" height="340"/></svg>
+<svg class="scene" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 300Q330 170 720 300T1440 270V420H0Z" fill="#7A66EE"/><path d="M0 370Q420 280 860 360T1440 350V420H0Z" fill="#fff"/></svg>
+<div class="hero w"><h1>A little notch that looks after your day</h1>
+<p>Nova Notch lives at the top of your Windows screen. Point at it and it opens: water, breaks, focus, eyes and music, without opening an app.</p>
+<div><a class="btn" href="/download">Download for Windows</a></div>
+<p class="meta">Free. Version 1.1.0 for Windows 10 and 11, about 74 MB.<br><b>The notch at the top of this page works.</b> Point at it, tap it or drag it off.</p></div>
+</section>
+
+<style>
+#day{background:#fff;padding-bottom:96px}#day .hang{width:min(740px,100%);margin:0 auto 64px;top:0}#day .t{display:grid;grid-template-columns:5fr 7fr;gap:28px 64px;align-items:start}.col2{grid-template-columns:1fr 1fr;gap:20px 36px}
+@media(max-width:820px){#day .t{grid-template-columns:1fr}}@media(max-width:520px){.col2{grid-template-columns:1fr}}
+</style>
+<section id="day" data-t="560"><div class="w"><div class="hang" data-p="today"></div>
+<div class="t"><h2>Open it and your day is already there</h2>
+<ul class="facts col2"><li><b>Four numbers that matter</b>Water, sitting time, focus sessions and screen time, each with one button or one short line.</li><li><b>Six named tabs</b>Today, Water, Sitting, Focus, Eyes and Music. Each page has one big number and one clear action.</li><li><b>Always in the corner</b>Battery level, a bell with a red dot when you missed a reminder, a pause button and settings.</li><li><b>What's playing</b>A slim player sits under the cards whenever music is on.</li></ul></div></div></section>
+
+<style>
+#water{background:var(--water);padding-bottom:88px}.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:40px 72px}.side .txt{padding-top:92px;display:grid;gap:22px;align-content:start}.side.flip{grid-template-columns:minmax(0,560px) minmax(0,1fr)}
+@media(max-width:900px){.side,.side.flip{grid-template-columns:1fr}.side .txt{padding-top:0}.side:not(.flip) .hang{order:-1}}
+</style>
+<section id="water" data-t="660"><div class="w side"><div class="txt"><h2>One tap for every glass</h2><p>Nova spreads gentle water reminders across your active hours. Tap Drink and the glass is logged, the chart grows and the timer starts again. Tapped by mistake? Undo it.</p>
+<ul class="facts col2"><li><b>Your goal</b>1.5, 2, 2.5 or 3 litres a day.</li><li><b>Your glass</b>From 100 ml to 1 litre.</li><li><b>Your pace</b>A reminder every 15 to 120 minutes.</li><li><b>Hour by hour</b>A bar for each hour, with a line showing the pace that reaches your goal.</li></ul>
+<div><button class="btn s" data-a="al:water">Show me a reminder</button></div></div><div class="hang" data-p="water"></div></div></section>
+
+<style>
+#rest{display:grid;grid-template-columns:1fr 1fr}#rest>div{padding:0 max(20px,calc((100vw - 1180px)/2)) 84px 48px;display:grid;gap:22px;align-content:start}#rest>div:first-child{padding:0 48px 84px max(20px,calc((100vw - 1180px)/2))}#rest .hang{margin-bottom:26px;min-height:210px}#rest h2{font-size:clamp(32px,3.8vw,46px)}
+@media(max-width:900px){#rest{grid-template-columns:1fr}#rest>div,#rest>div:first-child{padding:0 20px 72px}}
+</style>
+<section id="rest" data-t="780"><div style="background:var(--sit)"><div class="hang" data-p="sitting"></div><h2>Two hours in the chair is enough</h2><p>Nova counts how long you've really been at the laptop. After two hours, or any time from 30 minutes to 4 hours, she asks you to take a short walk and counts it down with you.</p><p>Step away on your own for five minutes and she counts that as a break too. Too busy? Snooze for 15 minutes.</p><div><button class="btn s" data-a="al:stand">Show me a reminder</button></div></div>
+<div style="background:var(--eye)"><div class="hang" data-p="eyes"></div><h2>Twenty seconds for your eyes</h2><p>The 20-20-20 rule: every 20 minutes, look at something 20 feet away for 20 seconds. That's about 6 metres, so a window or a far wall will do.</p><p>Nova keeps the countdown, tells you when you're done and lets you change the gap from 10 to 90 minutes.</p><div><button class="btn s" data-a="eyes">Rest my eyes now</button></div></div></section>
+
+<style>
+#focus{background:var(--focus);padding:88px 0;text-align:center}#focus .w{display:grid;justify-items:center;gap:20px}#clock{font:800 clamp(110px,27vw,360px)/.82 Gabarito,Figtree,sans-serif;letter-spacing:-.05em;font-variant-numeric:tabular-nums;margin:14px 0 10px}#focus .facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;text-align:left;margin-top:34px}
+@media(max-width:700px){#focus .facts{grid-template-columns:1fr;gap:16px}}
+</style>
+<section id="focus" data-t="900"><div class="w"><h2>Start the timer and Nova goes quiet</h2><div id="clock" role="timer" aria-label="Focus timer">25:00</div><button class="btn" id="fbtn" data-a="focus">Start 25 min</button>
+<ul class="facts"><li><b>Set your own length</b>Focus for 5 to 120 minutes, then break for 1 to 30.</li><li><b>Reminders wait</b>Water, walks and eye breaks hold until your session ends. Nothing is lost.</li><li><b>Sessions add up</b>Finished sessions show on Today and in the evening summary.</li></ul></div></section>
+
+<style>
+#voice{background:var(--dusk);padding:92px 0}#voice .top{display:grid;grid-template-columns:7fr 5fr;gap:24px 64px;align-items:end;margin-bottom:44px}.say{list-style:none;margin:0 0 44px;padding:0;border-top:2px solid var(--ink)}.say li{display:grid;grid-template-columns:110px 1fr auto;gap:20px;align-items:center;padding:17px 0;border-bottom:2px solid var(--ink)}.say time{font:700 21px Gabarito,Figtree,sans-serif}.say q{font:500 clamp(20px,2.3vw,27px)/1.25 Gabarito,Figtree,sans-serif;quotes:none}
+.play{width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center}.play svg{width:18px}.g4{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.name{display:grid;gap:7px;font-weight:700}.name input{font:600 18px Figtree,sans-serif;color:var(--ink);height:50px;border:2px solid var(--ink);border-radius:14px;padding:0 15px;background:#fff;width:100%}
+@media(max-width:820px){#voice .top{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}.say li{grid-template-columns:1fr auto;gap:4px 16px}.say time{grid-column:1/-1}}@media(max-width:480px){.g4{grid-template-columns:1fr}}
+</style>
+<section id="voice" data-t="1050"><div class="w"><div class="top"><div style="display:grid;gap:18px"><h2>Nova talks to you like someone who noticed</h2><p>She knows the hour, the day of the week, how much water you've had and when your battery is low. This is the classic edition: she speaks, but she never listens.</p></div><label class="name">What should Nova call you?<input id="nm" maxlength="18" autocomplete="off" placeholder="Type your name to try it"></label></div>
+<ol class="say" id="say"></ol>
+<ul class="facts g4"><li><b>A voice that suits you</b>Any voice installed in Windows, with speed, volume and five pitches from deep to bright.</li><li><b>You choose what's spoken</b>Greetings, check-ins, water, walks, eyes, focus and battery each have a switch.</li><li><b>Quiet hours</b>Reminders still appear, but Nova doesn't say them out loud.</li><li><b>A soft chime first</b>Optional, so her voice doesn't startle you.</li></ul></div></section>
+
+<style>#music{background:var(--plum);padding-bottom:88px}</style>
+<section id="music" class="dark" data-t="1140"><div class="w side flip"><div class="hang" data-p="music"></div><div class="txt"><h2>Your music, wherever it's playing</h2><p>Play, pause and skip from the notch. It shows the cover, song, artist and progress, and the song name pops up for a few seconds when a new track starts.</p>
+<ul class="facts"><li><b>YouTube Music</b>In Chrome, Edge or Brave, or its own app.</li><li><b>Spotify, Apple Music and others</b>Any player that shows in the Windows volume pop-up works.</li><li><b>No sign-in</b>Windows already knows what's playing, and Nova reads it from there. Your music accounts stay private.</li></ul></div></div></section>
+
+<style>
+#pop{background:var(--indigo);padding:92px 0}.pops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}.pops button{display:flex;flex-direction:column;align-items:stretch;border-radius:20px;overflow:hidden;background:var(--k);color:var(--ink);text-align:left;padding:0 18px 18px}.pops .hang{min-height:62px;border-radius:0 0 22px 22px;margin-bottom:52px;display:flex;align-items:center;--sh:10px}.pops em{font:700 21px/1.15 Gabarito,Figtree,sans-serif;display:block}
+@media(max-width:940px){.pops{grid-template-columns:1fr 1fr}}@media(max-width:620px){.pops{grid-template-columns:1fr}}
+</style>
+<section id="pop" class="dark" data-t="1230"><div class="w"><h2>Small things, shown for a moment</h2><p style="margin-top:16px">Pick one to see it drop out of the notch above. If you're at a keyboard, press Caps Lock.</p><div class="pops" id="pops"></div></div></section>
+
+<style>
+#yours{background:var(--ink);padding:92px 0}#yours .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px 72px;margin-top:40px}.stage{grid-column:1/-1;height:220px;border-radius:24px;background:linear-gradient(#93DBFF 0 62%,#B9ACFF 62% 82%,#7A66EE 82%);display:flex;justify-content:center;align-items:flex-start}
+.stage .hang{--sh:var(--Sh);border-radius:0 0 var(--r) var(--r);transform:scale(1.7);transform-origin:top;box-shadow:0 0 0 var(--ol,0px) var(--a);width:var(--W);height:var(--H);display:flex;clip-path:inset(0 -24px -4px)}
+.sw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:14px}.sw button{display:grid;justify-items:center;gap:7px;font-size:14px;padding:6px 0}.sw i{width:44px;height:44px;border-radius:50%;border:2px solid #ffffff55}.sw [aria-pressed=true] i{box-shadow:0 0 0 3px var(--ink),0 0 0 6px #fff}
+.rg{display:grid;gap:4px}.rg label{display:grid;grid-template-columns:150px 1fr 56px;gap:14px;align-items:center;min-height:44px;font-weight:600}.rg input[type=range]{width:100%;height:44px;accent-color:var(--b)}.rg output{text-align:right;font-weight:400}.rg input[type=checkbox]{width:24px;height:24px;accent-color:var(--b)}
+@media(max-width:820px){#yours .g{grid-template-columns:1fr}.stage .hang{transform:scale(1.25)}}@media(max-width:480px){.rg label{grid-template-columns:118px 1fr 48px;gap:8px}}
+</style>
+<section id="yours" class="dark" data-t="1320"><div class="w"><h2>Make the notch yours</h2><p style="margin-top:16px">These controls change the notch on this page. The same ones are in the app, with your changes shown live.</p>
+<div class="g"><div class="stage" aria-hidden="true"><div class="hang"><div class="closed"><svg width="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.6" fill="none" stroke="#30D158" stroke-width="2.4"/></svg><span class="tm">22:00</span><span class="orb" style="width:11px;height:11px"></span></div></div></div>
+<div><h3>Accent colour</h3><div class="sw" id="acc"></div><h3 style="margin-top:30px">Notch colour</h3><div class="sw" id="bgs"></div><p style="margin-top:20px">Glass is see-through and smoky with a light that sweeps across. Water drop is deep blue with bubbles rising.</p></div>
+<div class="rg" id="rg"></div>
+<ul class="facts col2" style="grid-column:1/-1;margin-top:10px"><li><b>Move it anywhere along the top</b>Pull the notch down and it becomes a bubble. Drop or throw it and it flies back up and sticks where it lands.</li><li><b>Nova's idle face</b>Leave the keyboard alone for 15 seconds and two bright eyes look around, blush and fall asleep.</li><li><b>Hover or click</b>Open the notch the way you prefer, at normal or fast speed.</li><li><b>Almost invisible</b>Minimal mode shrinks the notch to a thin line when nothing is happening.</li></ul></div></div></section>
+
+<style>
+.nt{background:var(--night)}#quiet{padding:92px 0 40px}.half{display:grid;grid-template-columns:1fr 1fr;gap:56px 72px}.half h2{font-size:clamp(32px,4vw,46px);margin-bottom:26px}@media(max-width:820px){.half{grid-template-columns:1fr}}
+code{font:600 .92em Consolas,monospace;overflow-wrap:anywhere}
+#settings{padding:70px 0}.sets{columns:3 300px;column-gap:44px;margin-top:40px}.sets>div{break-inside:avoid;margin-bottom:34px}.sets h3{padding-bottom:9px;border-bottom:2px solid var(--c)}.sets dl{margin:0}.rw{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid #ffffff24;font-size:16px;line-height:1.35}.sets dt{flex:1}.sets dd{margin:0;color:#CFC8F2;text-align:right;max-width:58%}
+</style>
+<div class="nt dark">
+<section id="quiet" data-t="1385"><div class="w half"><div><h2>She knows when to stay out of the way</h2><ul class="facts"><li><b>In a call</b>When your microphone or camera is in use, reminders wait until you're done.</li><li><b>In full screen</b>The notch hides for games, videos and slides.</li><li><b>While you focus</b>Reminders hold until the session ends.</li><li><b>When you say so</b>One tap on pause stops reminders until you turn them back on.</li></ul></div>
+<div><h2>Your day stays on your PC</h2><ul class="facts"><li><b>No account and no ads</b>There's nothing to sign in to, and the app works without internet.</li><li><b>Never reads what you type</b>Nova only checks when the keyboard or mouse was last used, not which keys.</li><li><b>Never listens or watches</b>She checks whether the mic or camera is in use, and doesn't record either one.</li><li><b>Two small files</b>Settings and today's numbers are saved in <code>%APPDATA%\NovaNotch</code>. Delete the folder and they're gone.</li></ul></div></div></section>
+<section id="settings" data-t="1395"><div class="w"><h2>Every setting in the app</h2><p style="margin-top:16px">Search finds any of them. Changes apply straight away, and the value shown first is how Nova arrives.</p><div class="sets" id="sets"></div></div></section>
+<style>#install{padding:56px 0 90px}.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:22px}.steps li{counter-increment:s;padding-left:58px;position:relative}.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:38px;height:38px;border-radius:50%;background:var(--b);color:var(--ink);font:700 19px/38px Gabarito,Figtree,sans-serif;text-align:center}.steps b,.faq b{display:block;font:700 20px/1.3 Gabarito,Figtree,sans-serif}.faq{display:grid;gap:22px}.new{margin:0;padding-left:20px;display:grid;gap:9px}
+.sum{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:12px}</style>
+<section id="install" data-t="1405"><div class="w half"><div><h2>Install it in a minute</h2><ol class="steps"><li><b>Download the installer</b>One file, <code>NovaNotch-Setup-1.1.0.exe</code>, about 74 MB. Everything it needs is inside.</li><li><b>Open it</b>Windows may say "Windows protected your PC" because the installer isn't code-signed yet. If you downloaded it from this page, choose More info, then Run anyway.</li><li><b>Choose your shortcuts</b>Pick a desktop shortcut and whether Nova starts with Windows. It installs just for you, so no admin password is needed.</li><li><b>Tell Nova your name</b>Click the Nova icon by the clock, then type your name in Settings, General. Point at the top of your screen and you're set.</li></ol></div>
+<div class="faq"><h2 style="margin-bottom:4px">Good to know</h2><p><b>What do I need?</b>Windows 11, or Windows 10 version 1809 or newer, 64-bit.</p><p><b>Is it free?</b>Yes. Every feature is included.</p><p><b>How do I update?</b>Download the new installer and run it. It replaces the old version and keeps your settings and water history.</p><p><b>How do I remove it?</b>Uninstall it from Windows Settings like any other app. It asks whether to delete your settings too.</p><p><b>Can I talk to Nova?</b>Not in this classic edition. She has a voice but takes no voice commands.</p></div>
+<div style="grid-column:1/-1"><h3 style="font-size:30px;margin-bottom:18px">New in version 1.1.0</h3><ul class="new half" style="gap:9px 72px"><li>A fresh Midnight look for the whole app</li><li>Today is now the home page</li><li>Named tabs replace the page dots</li><li>A pause button next to the bell</li><li>A goal-pace line on the water chart</li><li>Progress rings for sitting, focus and eyes</li><li>Bigger reminders with one clear button</li><li>Slower, smoother opening that fits what it shows</li><li>A new Settings window with search</li><li>A new About page</li></ul></div></div></section>
+</div>
+
+<style>
+#get{background:var(--indigo);overflow:hidden;text-align:center;padding:100px 0 min(46vw,470px)}#get .w{display:grid;justify-items:center;gap:22px;position:relative;z-index:2}#get h2{font-size:clamp(44px,7vw,84px);font-weight:800;max-width:11em}#get .scene{height:min(34vw,300px)}#get .scene.nova{height:auto;width:min(44vw,460px);right:50%;transform:translateX(50%);bottom:min(9vw,90px)}
+#get details{max-width:680px;font-size:16px}#get summary{cursor:pointer;min-height:44px;display:grid;place-items:center;text-decoration:underline}
+footer{background:#fff;padding:44px 0}footer .w{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:space-between}footer img{width:92px;height:92px}.sp{display:flex;align-items:center;gap:16px}footer nav{display:flex;gap:22px;font-weight:600}footer a{display:inline-block;padding:10px 0}
+@media(max-width:820px){#get{padding-bottom:78vw}#get .scene{height:36vw}#get .scene.nova{width:66vw}}
+</style>
+<section id="get" class="dark" data-t="1430"><div class="w"><h2>Good night. See you tomorrow?</h2><p>Nova Notch 1.1.0, classic edition. Free for Windows 10 and 11, 64-bit, about 74 MB.</p><a class="btn" id="dl" href="/download">Download Nova Notch 1.1.0</a>
+<details><summary>Check that your download is genuine</summary><p>In PowerShell, run <code>Get-FileHash</code> on the file. The SHA-256 should be:</p><div class="sum"><code id="sha">58b33ab02cdadb148ebf55cfa5575d8c99b9679fdf966c14d07889e850c70c34</code><button class="btn s" id="cp">Copy</button></div></details></div>
+<svg class="scene" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 130Q300 20 640 110T1440 60V300H0Z" fill="#3D2590"/></svg>
+<svg class="scene nova" viewBox="30 100 452 340" role="img" aria-label="Nova asleep behind the hills"><use href="#nova" x="30" y="100" width="452" height="340"/><g fill="none" stroke="#CDEBFF" stroke-width="8" stroke-linecap="round"><path d="M210 278q16 14 32 0M270 278q16 14 32 0"/></g><use href="#ring" x="30" y="100" width="452" height="340"/><g fill="#C9B8FF" font-family="Gabarito" font-weight="700"><text x="400" y="150" font-size="34">z</text><text x="426" y="118" font-size="46">z</text></g></svg>
+<svg class="scene" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 210Q360 110 760 200T1440 180V300H0Z" fill="#5A45C8"/><path d="M0 268Q420 200 860 262T1440 250V300H0Z" fill="#fff"/></svg></section>
+<footer><div class="w"><div class="sp"><img src="/assets/pcwalkers.webp" alt="PCWALKERS astronaut logo" width="92" height="92"><div><b>Sponsored by PCWALKERS</b><br>Designed by Pavan Kumar Naraharisetti<br>© 2026 Pavan Kumar Naraharisetti</div></div><nav aria-label="Footer"><a href="https://github.com/PaVaN1063/Nova-Notch">GitHub</a><a href="https://pnaraharisetti.netlify.app/">Portfolio</a><a href="#top">Back to top</a></nav></div></footer>
+
+<script>{
+const $=i=>document.getElementById(i),all=(q,r=document)=>[...r.querySelectorAll(q)],esc=s=>s.replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
+const svg=(p,f)=>`<svg viewBox="0 0 24 24" ${f?'fill="currentColor"':'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'} aria-hidden="true"><path d="${p}"/></svg>`;
+const I={bell:svg('M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4'),pause:svg('M6 4h4v16H6zM14 4h4v16h-4z',1),play:svg('M7 4l13 8-13 8z',1),next:svg('M4 5l8 7-8 7zM12 5l8 7-8 7z',1),prev:svg('M20 5l-8 7 8 7zM12 5l-8 7 8 7z',1),undo:svg('M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3'),gear:svg('M4 7h10M18 7h2M4 17h2M10 17h10M14 7a2 2 0 1 0 4 0 2 2 0 1 0-4 0M6 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0')};
+const S={ml:1500,hrs:[250,250,0,500,250,0,250,0,0,0,0,0,0,0,0],log:[],walks:3,fn:2,fl:0,brk:0,play:0,pos:74,paused:0,miss:1,name:'',tab:'today',acc:'nova',bg:'black',W:190,H:32,r:13,Sh:10,op:100,ol:0,x:0};
+try{S.name=localStorage.nnName||''}catch{}
+let T=520;const L=n=>(n/1000).toFixed(2).replace(/\.?0+$/,''),mm=s=>`${s/60|0}:${String(s%60).padStart(2,'0')}`,tm=()=>`${String((T/60|0)%24).padStart(2,'0')}:${String(T%60|0).padStart(2,'0')}`;
+const nm=()=>S.name.trim(),you=(a,b='')=>nm()?a+', '+nm()+b:a+b,hi=()=>you(T<720?'Good morning':T<1020?'Good afternoon':T<1260?'Good evening':'Good night');
+const bar=(p,c)=>`<div class="bar"><i style="width:${Math.min(100,p)}%;background:${c}"></i></div>`;
+const ring=(p,c,t)=>`<svg width="112" height="112" viewBox="0 0 112 112" style="flex:none" aria-hidden="true"><circle cx="56" cy="56" r="47" fill="none" stroke="#26262d" stroke-width="9"/><circle cx="56" cy="56" r="47" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round" pathLength="100" stroke-dasharray="${Math.max(.1,p)} 100" transform="rotate(-90 56 56)"/><text x="56" y="63" text-anchor="middle" fill="#fff" font-size="21" font-weight="700">${t}</text></svg>`;
+const head=(t,c)=>`<header><b style="color:${c||'#fff'}">${t}</b><small>82%</small><button class="ic" data-a="miss" aria-label="Missed reminders">${I.bell}${S.miss?'<i></i>':''}</button><button class="ic ${S.paused?'on':''}" data-a="pause" aria-pressed="${!!S.paused}" aria-label="Pause reminders">${I.pause}</button><a class="ic" href="#settings" style="color:inherit" aria-label="Settings">${I.gear}</a></header>`;
+const sit=()=>S.walked?0:72,hm=m=>m<60?m+'m':`${m/60|0}h ${m%60}m`,ctl=(z)=>`<button class="ic" data-a="play" style="background:#F5F5F7;color:#000;width:${z}px;height:${z}px" aria-label="${S.play?'Pause':'Play'}">${S.play?I.pause:I.play}</button>`;
+const songs=[['Paper Sky','Lumen Coast'],['Slow Orbit','Marble Tide'],['Night Bus Home','The Quiet Hours']];let sg=0;
+const P={
+today:()=>head(esc(hi()))+`<div class="cards">
+<div class="card"><span class="dim">Water</span><strong>${L(S.ml)}<small> / 2.5 L</small></strong>${bar(S.ml/25,'var(--water)')}<button class="pill" style="--c:var(--water);padding:0 6px" data-a="drink">Drink 250 ml</button></div>
+<div class="card"><span class="dim">Sitting</span><strong>${hm(sit())}</strong>${bar(sit()/1.2,'var(--sit)')}<span class="dim">${S.walks} breaks today</span></div>
+<div class="card"><span class="dim">Focus</span><strong>${S.fl?mm(S.fl):S.fn+'<small> sessions</small>'}</strong>${bar(S.fl?100-S.fl/15:S.fn*25,'#A99BFF')}<button class="pill nv" style="padding:0 6px" data-a="focus">${S.fl?'End':'Start 25 min'}</button></div>
+<div class="card"><span class="dim">Screen time</span><strong>${hm(Math.max(10,(T-400)*.7|0))}</strong>${bar((T-400)/10,'var(--b)')}<span class="dim">Since this morning</span></div></div>
+<div class="song"><span class="art" style="width:30px;height:30px"></span><span style="flex:1"><b>${songs[sg][0]}</b> <span class="dim">${songs[sg][1]}</span></span>${ctl(30)}<button class="ic" data-a="next" style="background:none" aria-label="Next song">${I.next}</button></div>`,
+water:()=>head('Water','var(--water)')+`<div class="big">${L(S.ml)}<small> / 2.5 L</small></div><div class="dim">Today, ${Math.min(100,S.ml/25|0)}%. Next reminder in 45m</div><div class="chart">${S.hrs.map(h=>`<i class="${h?'':'z'}" style="height:${Math.min(100,h/5)}%"></i>`).join('')}</div><div class="dim" style="display:flex;justify-content:space-between"><span>08</span><span>12</span><span>16</span><span>20</span><span>22</span></div><div style="display:flex;gap:8px"><button class="pill" style="--c:var(--water);flex:1" data-a="drink">Drink 250 ml</button><button class="ic" data-a="undo" aria-label="Undo last glass">${I.undo}</button></div>`,
+sitting:()=>head('Sitting','var(--sit)')+`<div class="two"><div><div class="big">${hm(sit())}<small> / 2h</small></div><span class="dim">Since your last break</span><div><button class="pill" style="--c:var(--sit)" data-a="walk">Take a walk now</button></div></div>${ring(sit()/1.2,'var(--sit)',(sit()/1.2|0)+'%')}</div>`,
+focus:()=>head('Focus','#A99BFF')+`<div class="two"><div><div class="big">${S.fl?mm(S.fl):'25'}<small>${S.fl?(S.brk?' break':' focus'):' min'}</small></div><span class="dim">${S.fl?'Nova stays quiet until you finish':'Focus session, then a 5-min break'}</span><div><button class="pill ${S.fl?'g':'nv'}" data-a="focus">${S.fl?'End':'Start 25 min'}</button></div></div>${ring(S.fl?100-S.fl/15:0,'#A99BFF',S.fl?mm(S.fl):'25:00')}</div>`,
+eyes:()=>head('Eye care','var(--eye)')+`<div class="two"><div><div class="big">12<small> min</small></div><span class="dim">until your next 20-second eye break</span><div><button class="pill" style="--c:var(--eye)" data-a="eyes">Rest my eyes now</button></div></div>${ring(40,'var(--eye)','12m')}</div>`,
+music:()=>head('Music','#FF7AB6')+`<div class="two" style="align-items:stretch"><span class="art" style="width:118px;aspect-ratio:1;border-radius:18px"></span><div style="flex:1;display:grid;gap:8px;align-content:center"><div><b style="font-size:19px">${songs[sg][0]}</b><br><span class="dim">${songs[sg][1]}</span></div>${bar(S.pos/2.14,'#FF7AB6')}<div class="dim" style="display:flex;justify-content:space-between"><span>${mm(S.pos)}</span><span>3:34</span></div><div style="display:flex;gap:10px;justify-content:center;align-items:center"><button class="ic" data-a="prev" aria-label="Previous song">${I.prev}</button>${ctl(42)}<button class="ic" data-a="next" aria-label="Next song">${I.next}</button></div></div></div>`,
+miss:()=>head('Missed','#FF8A8A')+`<div class="song"><span class="orb" style="width:22px;height:22px;--a:#2F80ED;--b:#4FB8FF"></span><span style="flex:1"><b>Drink water</b><br><span class="dim">20 minutes ago</span></span><button class="pill" style="--c:var(--water)" data-a="drink">Drink</button></div>`};
+const tabs=()=>`<div class="tabs">${['today','water','sitting','focus','eyes','music'].map(t=>`<button data-a="tab:${t}" class="${S.tab==t?'on':''}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div>`;
+// pop-ups
+const bat=(c,f,b)=>`<svg viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="15.5" fill="none" stroke="#2a2a32" stroke-width="3.5"/><circle cx="19" cy="19" r="15.5" fill="none" stroke="${c}" stroke-width="3.5" stroke-linecap="round" pathLength="100" stroke-dasharray="${f} 100" transform="rotate(-90 19 19)"/>${b?`<path d="M20.500 10l-7 10h5l-1 8 7-10h-5z" fill="${c}"/>`:`<rect x="12" y="15" width="12" height="8" rx="2" fill="${c}"/><rect x="25" y="17" width="2" height="4" rx="1" fill="${c}"/>`}</svg>`;
+const pods='<svg viewBox="0 0 46 46" fill="#F5F5F7" aria-hidden="true"><ellipse cx="13" cy="15" rx="7" ry="6.500"/><rect x="15.500" y="18" width="5.500" height="18" rx="2.700"/><ellipse cx="33" cy="15" rx="7" ry="6.500"/><rect x="25" y="18" width="5.500" height="18" rx="2.700"/></svg>',cap='<svg viewBox="0 0 24 24" fill="none" stroke="#F5F5F7" stroke-width="1.700" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l-8 8h4v4h8v-4h4zM8 20h8"/></svg>';
+const H={charge:[bat('#32D74B',76,1),'Charging','Charger connected','76%','Plug in the charger','#5FE3A1'],unplug:[bat('#F5F5F7',79),'On battery','Charger unplugged','79%','Unplug it','#93DBFF'],full:[bat('#32D74B',100,1),'Fully charged','You can unplug the charger','100%','Reach 100%','#FFB547'],pods:[pods,'AirPods Pro','Connected','<span style="color:#32D74B">✓</span>','Connect AirPods, headphones or wired earphones','#B3A7FF'],caps:[cap,'Caps Lock on','','<span style="color:#32D74B;font-size:13px">On</span>','Press Caps Lock','#fff'],song:['<span class="art" style="width:36px;height:36px"></span>','Paper Sky','Lumen Coast','<span style="color:#FF7AB6">♪</span>','Start a new song','#FF9270']};
+const hud=h=>`<div class="hud">${h[0]}<span><b>${h[1]}</b><span class="dim">${h[2]}</span></span><strong>${h[3]}</strong></div>`;
+$('pops').innerHTML=Object.entries(H).map(([k,h])=>`<button data-a="hud:${k}" style="--k:${h[5]}"><div class="hang">${hud(h)}</div><em>${h[4]}</em></button>`).join('');
+// reminders
+const A={hello:()=>[you(T<720?'Good morning':'Hello',''),you('Good morning','! I\'m Nova. Let\'s start the day with a glass of water.'),'#8B7BFF',[['Thanks, Nova','ok']]],
+water:()=>['Drink water',`${you('Time for a sip of water','.')} You're at ${S.ml} of 2500 millilitres today.`,'#4FB8FF',[['I drank 250 ml','drink','var(--water)'],['Snooze 10m','ok']]],
+stand:()=>['Time to stand up',`${nm()?nm()+', you\'ve':'You\'ve'} been sitting for 2 hours. Let's stand up and walk for 5 minutes. I'll wait right here.`,'#FFB547',[['Start 5-min walk','walk','var(--sit)'],['Snooze 15m','ok']]],
+walk:()=>['Walking','Enjoy your walk. I\'ll be right here.','#FFB547',[['I\'m back','back','var(--sit)']],300],
+back:()=>['Welcome back',you('Welcome back','! Nice break. Let\'s get back to work.'),'#8B7BFF',[['Thanks, Nova','ok']]],
+eye:()=>['Rest your eyes','Look at something far away for 20 seconds. Give your eyes a little rest.','#5FE3A1',[['Skip','ok']],20],
+done:()=>['Focus done',you('Great focus','! Take a 5 minute break. Stand up and stretch.'),'#A99BFF',[['Thanks, Nova','ok']]]};
+const Q=[['8:40 am','Good morning',()=>`${you('Good morning','!')} I'm Nova. Let's start the day with a glass of water.`],['1:00 pm','Lunch time',()=>`${you('It\'s lunch time','.')} Step away from the screen and eat something good.`],['5:30 pm','Evening break',()=>`${you('It\'s evening already','.')} How about a short stretch and a cup of tea?`],['11:00 pm','Your day with Nova',()=>`Today you drank ${L(S.ml)} litres, took ${S.walks} breaks and finished ${S.fn} focus sessions. ${you('Good night','!')}`],['11:30 pm','It\'s getting late',()=>`${you('It\'s late','.')} Save your work and get some sleep. I'll be here tomorrow.`]];
+const drawSay=()=>{$('say').innerHTML=Q.map((q,i)=>`<li><time>${q[0]}</time><q>${esc(q[2]())}</q><button class="play" data-a="say:${i}" aria-label="Hear Nova say this">${I.play}</button></li>`).join('')};
+const speak=t=>{try{const s=self.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t),v=s.getVoices();u.voice=v.find(x=>/heera/i.test(x.name))||v.find(x=>/zira|aria|jenny|samantha|female/i.test(x.name))||null;s.speak(u)}catch{}};
+// the notch
+const N=$('notch'),ni=$('ni');let mode='closed',alert=null,left=0,hd=null,timer,idle=0,busy=0;
+const put=(h,w,fixed)=>{const W=Math.min(w,innerWidth-24);ni.style.width=W+'px';ni.style.height=fixed?fixed+'px':'auto';if(ni._h!==h){const f=document.activeElement?.closest?.('#ni [data-a]')?.dataset.a;ni.innerHTML=ni._h=h;if(f)ni.querySelector(`[data-a="${f}"]`)?.focus({preventScroll:true})}
+const H=fixed||ni.offsetHeight;N.style.width=W+'px';N.style.height=H+'px';const lim=Math.max(0,(innerWidth-W)/2-12);N.style.setProperty('--x',Math.max(-lim,Math.min(lim,S.x))+'px')};
+const draw=()=>{N.classList.toggle('open',mode!='closed'&&mode!='bub');
+if(mode=='bub')return put('<div class="closed"><span class="eyes"><i></i><i></i></span></div>',64,64);
+if(mode=='hud')return put(hud(hd),340);
+if(mode=='alert'){const a=A[alert]?A[alert]():alert;return put(`<div class="al" role="status"><span class="orb" style="--g:${a[2]};--a:${a[2]};--b:#fff"></span><div><b>${esc(a[0])}</b><p>${esc(a[1])}</p><div class="r">${a[3].map(b=>`<button class="pill ${b[2]?'':'g'}" style="--c:${b[2]||''}" data-a="${b[1]}">${b[0]}</button>`).join('')}</div></div>${left?`<strong style="font-size:30px;margin-left:auto">${left>59?mm(left):left}</strong>`:''}</div>`,520)}
+if(mode=='open')return put(`<div class="pg">${P[S.tab]()}${tabs()}</div>`,S.tab=='today'?690:560);
+put(`<button class="closed" data-a="toggle" aria-label="Open Nova Notch">${idle>14?'<span class="eyes"><i></i><i></i></span>':`<svg width="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.600" fill="none" stroke="#1d4a2a" stroke-width="2.400"/><circle cx="7" cy="7" r="5.600" fill="none" stroke="#30D158" stroke-width="2.400" pathLength="100" stroke-dasharray="82 100" transform="rotate(-90 7 7)"/></svg><span>${tm()}</span><span class="orb" style="width:11px;height:11px"></span>`}</button>`,S.W,S.H)};
+const panels=all('.hang[data-p]'),paint=()=>{panels.forEach(e=>{const h=`<div class="pg">${P[e.dataset.p]()}</div>`;if(e._h!==h){const f=e.contains(document.activeElement)&&document.activeElement.dataset.a;e.innerHTML=e._h=h;if(f)e.querySelector(`[data-a="${f}"]`)?.focus({preventScroll:true})}});$('clock').textContent=S.fl?mm(S.fl):'25:00';$('fbtn').textContent=S.fl?(S.brk?'End break':'End session'):'Start 25 min';draw()};
+const close=()=>{mode='closed';alert=null;left=0;draw()},show=(k,ms)=>{clearTimeout(timer);alert=k;mode='alert';left=(A[k]?.()[4])||0;draw();if(!left)timer=setTimeout(()=>mode=='alert'&&close(),ms||9000)},pop=k=>{clearTimeout(timer);hd=H[k]||k;mode='hud';draw();timer=setTimeout(()=>mode=='hud'&&close(),3800)};
+const act={toggle(){if(busy)return;mode=mode=='open'?'closed':'open';draw()},ok:close,tab(t){S.tab=t;mode='open';pin=Date.now()+700;draw()},hud:pop,al:k=>show(k),say(i){const q=Q[i],t=q[2]();show([q[1],t,'#8B7BFF',[['Thanks, Nova','ok']]]);speak(t)},
+drink(){const i=Math.max(0,Math.min(14,(T/60|0)-8));S.ml+=250;S.hrs[i]+=250;S.log.push(i);if(S.tab=='miss'){S.tab='water'}if(mode=='alert')close();drawSay()},undo(){const i=S.log.pop()??[6,4,3,1,0].find(i=>S.hrs[i]>=250);if(i>=0&&S.hrs[i]>=250){S.hrs[i]-=250;S.ml-=250;drawSay()}},
+walk(){S.walked=1;S.walks++;show('walk');drawSay()},back(){show('back',5000)},eyes(){show('eye')},pause(){S.paused^=1},miss(){S.miss=0;S.tab='miss';mode='open'},
+focus(){S.fl=S.fl?0:1500;S.brk=0;if(mode=='alert')close()},play(){S.play^=1},next(){sg=(sg+1)%3;S.pos=0},prev(){sg=(sg+2)%3;S.pos=0}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b){if(mode=='open'&&!e.target.closest('#notch'))close();return}const[k,v]=b.dataset.a.split(':');act[k]?.(v);paint()});
+let hov,pin=0;N.addEventListener('pointerenter',e=>{clearTimeout(hov);pin=0;if(e.pointerType=='mouse'&&mode=='closed'&&!e.buttons)hov=setTimeout(()=>{if(mode=='closed'&&!busy){mode='open';busy=1;setTimeout(()=>busy=0,350);draw()}},90)});
+N.addEventListener('pointerleave',e=>{clearTimeout(hov);if(e.pointerType=='mouse'&&mode=='open')hov=setTimeout(()=>mode=='open'&&!N.matches(':hover')&&close(),Date.now()<pin?4500:320)});
+addEventListener('keydown',e=>{if(e.key=='Escape'&&mode!='closed')close();if(e.key=='CapsLock'&&!e.repeat)setTimeout(()=>{const on=e.getModifierState('CapsLock');pop([cap,`Caps Lock ${on?'on':'off'}`,'',`<span style="color:${on?'#32D74B':'#A0A0A8'};font-size:13px">${on?'On':'Off'}</span>`])},0)});
+// drag it off the edge: it becomes a bubble and flies back up
+let d=null;N.addEventListener('pointerdown',e=>{if(mode=='closed'||(mode=='open'&&!e.target.closest('button,a')))d={x:e.clientX,y:e.clientY,on:0}});
+addEventListener('pointermove',e=>{if(!d)return;if(!d.on&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<9)return;if(!d.on){d.on=1;clearTimeout(hov);mode='bub';N.classList.add('drag','bub');try{N.setPointerCapture(e.pointerId)}catch{}draw()}S.x=e.clientX-innerWidth/2;N.style.setProperty('--x',S.x+'px');N.style.setProperty('--y',Math.max(0,e.clientY-32)+'px')});
+const drop=()=>{if(!d)return;if(d.on){busy=1;N.classList.remove('drag');N.style.setProperty('--y','0px');setTimeout(()=>{N.classList.remove('bub');mode='closed';if(Math.abs(S.x)<50)S.x=0;draw();setTimeout(()=>busy=0,200)},430)}d=null};addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
+// look and shape
+const AC={nova:['Nova','#8B7BFF','#3AD6FF'],ocean:['Ocean','#2F80ED','#56CCF2'],mint:['Mint','#11B98E','#5EF09A'],sunset:['Sunset','#FF6A3D','#FFC93C'],rose:['Rose','#FF5F9E','#B983FF'],mono:['Mono','#9A9AA3','#FFFFFF']},BG={black:['Black','0 0 0'],graphite:['Graphite','28 28 31'],midnight:['Midnight','11 16 38'],plum:['Plum','26 15 46'],glass:['Glass','30 30 38'],water:['Water drop','4 20 43']};
+const RG=[['W','Width',150,280,10,'px'],['H','Height',26,42,2,'px'],['r','Corner curve',0,21,1,''],['Sh','Shoulder curve',0,20,2,''],['op','Opacity',40,100,5,'%']];
+const look=()=>{const r=document.documentElement.style,b=BG[S.bg][1],o=S.op/100,g=S.bg=='glass';r.setProperty('--a',AC[S.acc][1]);r.setProperty('--b',AC[S.acc][2]);const bg=S.bg=='water'?`linear-gradient(rgb(4 20 43/${o}),rgb(11 61 110/${o}) 60%,rgb(24 134 201/${o}))`:`rgb(${b}/${g?.72:o})`;
+const st=document.querySelector('.stage').style;for(const e of[N.style,st]){e.setProperty('--nb',bg);e.setProperty('--ns',`rgb(${b}/${g?.72:o})`);e.setProperty('--r',S.r+'px');e.setProperty('--ol',S.ol?'1.5px':'0px')}N.style.setProperty('--sh',S.Sh+'px');$('nb').style.backdropFilter=g||S.op<100?'blur(14px)':'';st.setProperty('--Sh',S.Sh+'px');st.setProperty('--W',S.W+'px');st.setProperty('--H',S.H+'px');
+$('acc').innerHTML=Object.entries(AC).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k==S.acc}"><i style="background:linear-gradient(90deg,${v[1]},${v[2]})"></i>${v[0]}</button>`).join('');$('bgs').innerHTML=Object.entries(BG).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k==S.bg}"><i style="background:${k=='water'?'linear-gradient(#04142B,#1886C9)':k=='glass'?'linear-gradient(#9a9aa8cc,#2a2a3288)':`rgb(${v[1]})`}"></i>${v[0]}</button>`).join('');draw()};
+for(const[i,k]of[['acc','acc'],['bgs','bg']])$(i).addEventListener('click',e=>{const b=e.target.closest('button');if(b){S[k]=b.dataset.k;look();$(i).querySelector(`[data-k=${S[k]}]`).focus()}});
+$('rg').innerHTML='<h3 style="margin-bottom:8px">Shape</h3>'+RG.map(([k,n,a,b,s,u])=>`<label>${n}<input type="range" id="rg-${k}" min="${a}" max="${b}" step="${s}" value="${S[k]}"><output id="o-${k}">${S[k]}${u}</output></label>`).join('')+'<label>Accent outline<input type="checkbox" id="rg-ol"></label>';
+$('rg').addEventListener('input',e=>{const k=e.target.id.slice(3);S[k]=k=='ol'?+e.target.checked:+e.target.value;const r=RG.find(x=>x[0]==k);if(r)$('o-'+k).textContent=S[k]+r[5];look()});
+// settings list
+const ST=[['General','#fff',[['Start with Windows','You choose'],['Caps Lock pop-up','On'],['Daily summary','On'],['Hide in full screen','On'],['Quiet during calls','On'],['Your name','What Nova calls you']]],['Notch','#B3A7FF',[['Size','Auto, or 100 to 150%'],['Width','190 px, 150 to 280'],['Height','32 px, 26 to 42'],['Corner curve','13, 0 to 21'],['Open corner curve','28, 8 to 40'],['Shoulder curve','10, 0 to 20'],['Opacity','100%, down to 40%'],['Accent outline','Off'],['Minimal notch','Off'],['Open the notch','Hover, or click'],['Animation speed','Normal, or fast'],['Nova mascot','On, after 15 s idle'],['Notch position','Centre, or where you drop it'],['Reset notch shape','One tap']]],['Themes','#FF7AB6',[['Accent colour','Nova, Ocean, Mint, Sunset, Rose, Mono'],['Notch colour','Black, Graphite, Midnight, Plum, Glass, Water drop']]],["Nova's voice",'#FF9270',[['Nova speaks','On'],['Voice','Any installed in Windows'],['Speed','Normal, −5 to +5'],['Pitch','Normal, deep to bright'],['Volume','100%, 10 to 100'],['Chime before speaking','Off'],['What Nova says','7 switches, all on'],['Quiet hours','Off, 22:00 to 08:00']]],['Music','#FF7AB6',[['Show music','On'],['Pop up when a song starts','On']]],['Water','#4FB8FF',[['Water reminders','On'],['Daily goal','2.5 L, 1.5 to 3'],['Glass size','250 ml, 100 to 1000'],['Remind every','45 min, 15 to 120'],['Active hours','08:00 to 23:00'],["Today's progress",'Reset any time']]],['Breaks','#FFB547',[['Stand-up reminders','On'],['Remind after','2 h, 30 min to 4 h'],['Walk length','5 min, 1 to 20'],['Count as a break after','5 min away, 2 to 20']]],['Focus','#A99BFF',[['Focus length','25 min, 5 to 120'],['Break length','5 min, 1 to 30']]],['Eye care','#5FE3A1',[['Eye breaks','On'],['Every','20 min, 10 to 90']]],['Battery and devices','#32D74B',[['Charging pop-up','On'],['Low battery alert','On'],['Alert at','20%, 5 to 50'],['Nova speaks battery alerts','On'],['Headphones pop-up','On']]]];
+$('sets').innerHTML=ST.map(([n,c,r])=>`<div style="--c:${c}"><h3>${n}</h3><dl>${r.map(x=>`<p><dt>${x[0]}</dt><dd>${x[1]}</dd></p>`.replace(/<(\/?)p>/g,'<$1div class="rw">')).join('')}</dl></div>`).join('');
+// name, clock, eyes
+$('nm').value=S.name;$('nm').addEventListener('input',e=>{S.name=e.target.value;try{localStorage.nnName=S.name}catch{}drawSay();paint()});
+$('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('sha').textContent);$('cp').textContent='Copied'}catch{$('cp').textContent='Select and copy'}});
+const secs=all('[data-t]');const tick=()=>{const y=innerHeight*.4;let t=520;secs.forEach((s,i)=>{const r=s.getBoundingClientRect();if(r.top<=y){const a=+s.dataset.t,b=+(secs[i+1]?.dataset.t||a);t=a+(b-a)*Math.min(1,(y-r.top)/r.height)}});if(scrollY<5)t=520;t|=0;if(t!=T){T=t;all('.tm').forEach(e=>e.textContent=tm());paint()}};
+let raf;addEventListener('scroll',()=>{idle=0;raf||=requestAnimationFrame(()=>{raf=0;tick()})},{passive:true});addEventListener('resize',()=>{tick();draw()});
+addEventListener('pointermove',e=>{if(idle>14){idle=0;draw()}idle=0;if(scrollY<innerHeight){const r=$('hero-nova').getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,m=Math.hypot(x,y)||1;$('pup').style.transform=`translate(${x/m*5}px,${y/m*8}px)`}});
+setInterval(()=>{idle++;if(S.fl&&!--S.fl){if(S.brk)S.brk=0;else{S.brk=1;S.fn++;S.fl=300;show('done')}}if(S.play&&++S.pos>=214){sg=(sg+1)%3;S.pos=0}if(left&&mode=='alert'&&!--left){alert=='walk'?show('back',5000):close()}if(S.fl||S.play)paint();else if(left||idle==15)draw()},1000);
+drawSay();look();paint();tick();setTimeout(()=>{if(mode=='closed'&&scrollY<200)show('hello',7000)},700);
+}</script></body></html>
