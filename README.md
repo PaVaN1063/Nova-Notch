@@ -7,11 +7,11 @@
 </p>
 
 <p align="center">
-  <a href="Nova%20Notch%20v1.0/NovaNotch-Setup-1.0.1.exe?raw=1"><img src="https://img.shields.io/badge/Download-Windows%20Installer-2b5bd6?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows"></a>
+  <a href="Nova%20Notch%20v1.1/NovaNotch-Setup-1.1.0.exe?raw=1"><img src="https://img.shields.io/badge/Download-Windows%20Installer-2b5bd6?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows"></a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.0.1-7b3fe4?style=flat-square" alt="Version 1.0.1">
+  <img src="https://img.shields.io/badge/version-1.1.0-7b3fe4?style=flat-square" alt="Version 1.1.0">
   <img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D4?style=flat-square&logo=windows" alt="Windows 10 and 11">
   <img src="https://img.shields.io/badge/size-~74%20MB-555?style=flat-square" alt="Installer size about 74 MB">
 </p>
@@ -35,7 +35,24 @@ Nova Notch puts a small, always-there notch at the top-centre of your Windows sc
 | 🎨 | **Themes** | 6 accent colours, 6 notch colours and special styles such as smoky *Glass* and *Water drop*. |
 | 🗣️ | **Nova's voice** | Choose how Nova speaks to you. |
 
+## 🆕 What's new in 1.1.0
+
+A fresh, cleaner look for the whole app, in the new **Midnight** style.
+
+- **Today is the home page** — water, sitting, focus and screen time on four cards, with a small now-playing bar when music is on.
+- **Named tabs** — Today, Water, Sitting, Focus, Eyes and Music replace the page dots.
+- **Header buttons** — bell (missed reminders), a new **pause** button and settings, always in view.
+- **Clearer pages** — a goal-pace line on the water chart, and big progress rings for sitting, focus and eye care.
+- **Calmer animation** — the notch opens slowly and smoothly, and sizes itself to what it's showing.
+- **Bigger reminders** — Nova's glowing orb, larger text and one clear button.
+- **New Settings window** — search, grouped sidebar, smooth scrolling and modern animated switches.
+- **New About page** — cleaner layout with the PCWALKERS sponsor card.
+
+Scrolling inside the open notch no longer switches pages: use the tabs.
+
 ## 📸 Screenshots
+
+> Screenshots below are from version 1.0.1; the 1.1.0 redesign looks different.
 
 <table>
   <tr>
@@ -54,7 +71,8 @@ Nova Notch puts a small, always-there notch at the top-centre of your Windows sc
 
 ## 📥 Install
 
-1. Download **[NovaNotch-Setup-1.0.1.exe](Nova%20Notch%20v1.0/NovaNotch-Setup-1.0.1.exe?raw=1)**.
+1. Download **[NovaNotch-Setup-1.1.0.exe](Nova%20Notch%20v1.1/NovaNotch-Setup-1.1.0.exe?raw=1)**.
+   (The previous version is still available: [NovaNotch-Setup-1.0.1.exe](Nova%20Notch%20v1.0/NovaNotch-Setup-1.0.1.exe?raw=1).)
 2. Run the installer and follow the steps.
 3. Nova Notch appears at the top of your screen — hover over it to expand.
 
