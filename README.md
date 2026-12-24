@@ -91,5 +91,5 @@ The source code for Nova Notch is private. This repository hosts the installer, 
 ---
 
 <p align="center">
-  Built by <a href="https://github.com/PaVaN1063">Pavan Kumar Naraharisetti</a> · <a href="https://pnaraharisetti.netlify.app/">Portfolio</a>
+  Built by <a href="https://github.com/PaVaN1063">Pavan Kumar Naraharisetti</a> · <a href="https://pnaraharisetti.is-a.dev/">Portfolio</a>
 </p>
